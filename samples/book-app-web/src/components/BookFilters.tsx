@@ -1,11 +1,14 @@
 import React from "react";
 import type { ReadingStatus } from "../App";
+import type { SortOrder } from "../sortBooks";
 
 type BookFiltersProps = {
   genres: string[];
   searchTerm: string;
   selectedGenre: string;
   readingStatus: ReadingStatus;
+  sortOrder: SortOrder;
+  onSortOrderChange: (value: SortOrder) => void;
   onSearchTermChange: (value: string) => void;
   onGenreChange: (value: string) => void;
   onReadingStatusChange: (value: ReadingStatus) => void;
@@ -16,6 +19,8 @@ export function BookFilters({
   searchTerm,
   selectedGenre,
   readingStatus,
+  sortOrder,
+  onSortOrderChange,
   onSearchTermChange,
   onGenreChange,
   onReadingStatusChange
@@ -53,6 +58,19 @@ export function BookFilters({
           <option value="all">All books</option>
           <option value="read">Read</option>
           <option value="unread">Unread</option>
+        </select>
+      </label>
+
+      <label>
+        Sort by
+        <select
+          value={sortOrder}
+          onChange={(event) => onSortOrderChange(event.target.value as SortOrder)}
+        >
+          <option value="default">Default order</option>
+          <option value="title">Title A-Z</option>
+          <option value="author">Author A-Z</option>
+          <option value="rating">Rating high-to-low</option>
         </select>
       </label>
     </section>
