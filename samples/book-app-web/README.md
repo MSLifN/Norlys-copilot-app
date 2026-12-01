@@ -4,6 +4,11 @@ This is the canonical sample app for the GitHub Copilot app for Beginners course
 
 It is intentionally small so learners can focus on app workflows instead of backend setup. The app uses Vite, React, TypeScript, and Vitest.
 
+Search by title or author, filter by genre and reading status, and use **Sort by** to
+choose title A-Z, author A-Z, or rating high-to-low. **Default order** keeps the original
+reading-list order. Equal sort values keep their original relative order, and stats
+always describe the books currently shown.
+
 ## Run the app
 
 Use the current Node.js LTS.

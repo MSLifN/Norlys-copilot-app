@@ -4,6 +4,7 @@ import { BookCard } from "./components/BookCard";
 import { BookFilters } from "./components/BookFilters";
 import { ReadingStats } from "./components/ReadingStats";
 import { books, type Book } from "./data/books";
+import { sortBooks, type SortOrder } from "./sortBooks";
 import "./styles/app.css";
 
 export type ReadingStatus = "all" | "read" | "unread";
@@ -40,8 +41,12 @@ export function filterBooks(bookList: Book[], filters: BookFiltersState) {
 
 export default function App() {
   const [filters, setFilters] = useState<BookFiltersState>(defaultFilters);
+  const [sortOrder, setSortOrder] = useState<SortOrder>("default");
   const genres = useMemo(() => [...new Set(books.map((book) => book.genre))].sort(), []);
-  const filteredBooks = useMemo(() => filterBooks(books, filters), [filters]);
+  const displayedBooks = useMemo(
+    () => sortBooks(filterBooks(books, filters), sortOrder),
+    [filters, sortOrder]
+  );
 
   return (
     <main className="app-shell">
@@ -54,13 +59,15 @@ export default function App() {
         </p>
       </section>
 
-      <ReadingStats books={filteredBooks} />
+      <ReadingStats books={displayedBooks} />
 
       <BookFilters
         genres={genres}
         searchTerm={filters.searchTerm}
         selectedGenre={filters.selectedGenre}
         readingStatus={filters.readingStatus}
+        sortOrder={sortOrder}
+        onSortOrderChange={setSortOrder}
         onSearchTermChange={(searchTerm) => setFilters((current) => ({ ...current, searchTerm }))}
         onGenreChange={(selectedGenre) => setFilters((current) => ({ ...current, selectedGenre }))}
         onReadingStatusChange={(readingStatus) =>
@@ -70,13 +77,13 @@ export default function App() {
 
       <section className="book-results" aria-live="polite">
         <div className="results-heading">
-          <h2>{filteredBooks.length} books shown</h2>
+          <h2>{displayedBooks.length} books shown</h2>
           <p>Stats update as filters change so learners can validate behavior quickly.</p>
         </div>
 
-        {filteredBooks.length > 0 ? (
+        {displayedBooks.length > 0 ? (
           <div className="book-grid">
-            {filteredBooks.map((book) => (
+            {displayedBooks.map((book) => (
               <BookCard key={book.id} book={book} />
             ))}
           </div>
