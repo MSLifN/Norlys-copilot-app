@@ -55,6 +55,18 @@ export function BookFilters({
           <option value="unread">Unread</option>
         </select>
       </label>
+
+      <button
+        type="button"
+        aria-label="Clear filters"
+        onClick={() => {
+          onSearchTermChange("");
+          onGenreChange("all");
+          onReadingStatusChange("all");
+        }}
+      >
+        Clear filters
+      </button>
     </section>
   );
 }
