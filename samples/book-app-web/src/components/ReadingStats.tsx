@@ -15,6 +15,7 @@ export function getReadingStats(books: Book[]) {
     readCount,
     unreadCount: books.length - readCount,
     favoriteCount,
+    favoritePercentage: books.length === 0 ? 0 : Math.round((favoriteCount / books.length) * 100),
     averageRating: books.length === 0 ? 0 : ratingTotal / books.length
   };
 }
@@ -28,7 +29,10 @@ export function ReadingStats({ books }: ReadingStatsProps) {
         <StatCard label="Total" value={stats.totalCount.toString()} />
         <StatCard label="Read" value={stats.readCount.toString()} />
         <StatCard label="Unread" value={stats.unreadCount.toString()} />
-        <StatCard label="Favorites" value={stats.favoriteCount.toString()} />
+        <StatCard
+          label="Favorites"
+          value={`${stats.favoriteCount} (${stats.favoritePercentage}%)`}
+        />
         <StatCard label="Average rating" value={stats.averageRating.toFixed(1)} />
       </dl>
     </section>
